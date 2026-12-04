@@ -124,6 +124,10 @@ void AppUi::init()
     emuNWAccessAction->setCheckable(true);
     connect(emuNWAccessAction, &QAction::triggered, this, &AppUi::onEmuNWAccessTriggered);
 
+    misterFpgaAction = new QAction(QIcon(":/img/misterfpga.png"), tr("Enable MisterFPGA support"));
+    misterFpgaAction->setCheckable(true);
+    connect(misterFpgaAction, &QAction::triggered, this, &AppUi::onMisterFpgaTriggered);
+
     if (globalSettings->value("sd2snessupport").toBool())
     {
         addSD2SnesFactory();
@@ -157,9 +161,10 @@ void AppUi::init()
             wsServer.addTrusted(ori);
         }
     }
-    if (mySettings->value<Settings::RemoteHost>().isEmpty() == false)
+    if (mySettings->value<Settings::RemoteHost>().toBool())
     {
         addRemoteFactory();
+        misterFpgaAction->setCheckable(true);
     }
     checkForApplications();
     connect(qApp, &QCoreApplication::aboutToQuit, this, [=]() {
